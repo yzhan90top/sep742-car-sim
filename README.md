@@ -34,7 +34,15 @@ The default output is `outputs/sep742-demo.mp4`. To compare the midpoint strateg
 python sep742_demo.py --midpoint --output outputs/midpoint.mp4
 ```
 
-The bundled `autonomy/` modules come from [the original SEP742 team project](https://github.com/NishB17/SEP742-FinalProject-SelfDrivingCar) at commit `73c9971`. They provide the camera frame interface, tape detection and driving decisions. `sep742_demo.py` runs the simulation and records video. `rc_render.py` draws the vehicle and chase view.
+## Source files
+
+- [Camera interface](autonomy/camera.py) defines the frames passed to the vision pipeline.
+- [Lane detection](autonomy/perception.py) estimates the tape boundaries and steering target.
+- [Path planner](autonomy/planning.py) converts the target into steering and throttle.
+- [Simulation and recording](sep742_demo.py) runs the closed loop and saves the video.
+- [3D renderer](rc_render.py) draws the car and chase view.
+
+The camera, perception and planning modules were originally developed for the SEP742 team project and are included here.
 
 ## Simulation scope
 

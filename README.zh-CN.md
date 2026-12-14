@@ -34,7 +34,15 @@ python sep742_demo.py
 python sep742_demo.py --midpoint --output outputs/midpoint.mp4
 ```
 
-仓库中的 `autonomy/` 模块来自 [SEP742 原团队项目](https://github.com/NishB17/SEP742-FinalProject-SelfDrivingCar) 的提交 `73c9971`，提供相机帧接口、胶带识别和驾驶决策。`sep742_demo.py` 负责仿真与录像，`rc_render.py` 绘制车辆和跟拍视角。
+## 源码导览
+
+- [相机接口](autonomy/camera.py) 定义视觉处理使用的相机帧。
+- [车道识别](autonomy/perception.py) 估算胶带边界和转向目标。
+- [路径规划](autonomy/planning.py) 根据目标计算转向和油门。
+- [仿真与录像](sep742_demo.py) 运行闭环仿真并保存视频。
+- [3D 渲染](rc_render.py) 绘制车身和跟拍画面。
+
+相机、感知和规划模块源自 SEP742 团队项目，源码已收录于本仓库。
 
 ## 仿真范围
 
