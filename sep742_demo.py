@@ -2,33 +2,22 @@
 import argparse
 import math
 from pathlib import Path
-import sys
 
 import cv2
 import imageio.v2 as imageio
 import numpy as np
 
+from autonomy.camera import CameraFrame
+from autonomy.perception import TapeDetector, VisionPreprocessor, ObstacleDetector
+from autonomy.planning import PathPlanner
 from rc_render import chase_view
 
 parser = argparse.ArgumentParser(description=__doc__)
 sim_dir = Path(__file__).resolve().parent
-parser.add_argument(
-    "--project",
-    type=Path,
-    default=sim_dir.parent,
-    help="Path to the SEP742 checkout containing the autonomy package (default: parent directory).",
-)
 parser.add_argument("--output", type=Path, default=sim_dir / "outputs" / "sep742-demo.mp4")
 parser.add_argument("--midpoint", action="store_true", help="Use both visible boundaries for steering.")
 args = parser.parse_args()
-project = args.project.resolve()
-if not (project / "autonomy" / "planning.py").is_file():
-    parser.error("Set --project to the SEP742 checkout containing autonomy/planning.py.")
 args.output.parent.mkdir(parents=True, exist_ok=True)
-sys.path.insert(0, str(project))
-from autonomy.camera import CameraFrame
-from autonomy.perception import TapeDetector, VisionPreprocessor, ObstacleDetector
-from autonomy.planning import PathPlanner
 
 FPS = 30
 FRAMES = 510

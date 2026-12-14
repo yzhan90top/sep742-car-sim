@@ -19,22 +19,22 @@
 
 ## 本地运行
 
-已在 Apple Silicon macOS 的 Python 3.12 环境验证。把整个 `car_sim/` 文件夹放进 SEP742 仓库，与 `autonomy/` 并列，然后在 SEP742 仓库根目录运行：
+已在 Apple Silicon macOS 的 Python 3.12 环境验证。车道识别和路径规划代码已包含在本仓库中。克隆本仓库后，在根目录运行：
 
 ```bash
 python -m venv .venv
 source .venv/bin/activate
-python -m pip install -r car_sim/requirements.txt
-python car_sim/sep742_demo.py
+python -m pip install -r requirements.txt
+python sep742_demo.py
 ```
 
-视频默认生成在 `car_sim/outputs/sep742-demo.mp4`。运行双边界中点版本：
+视频默认生成在 `outputs/sep742-demo.mp4`。运行双边界中点版本：
 
 ```bash
-python car_sim/sep742_demo.py --midpoint --output car_sim/outputs/midpoint.mp4
+python sep742_demo.py --midpoint --output outputs/midpoint.mp4
 ```
 
-如果仿真文件与 SEP742 仓库分开放，用 `--project /path/to/SEP742-FinalProject-SelfDrivingCar` 指定仓库位置。仿真直接导入该仓库中的 `autonomy/camera.py`、`autonomy/perception.py` 和 `autonomy/planning.py`。`sep742_demo.py` 负责仿真与录像，`rc_render.py` 绘制车辆和跟拍视角。
+仓库中的 `autonomy/` 模块来自 [SEP742 原团队项目](https://github.com/NishB17/SEP742-FinalProject-SelfDrivingCar) 的提交 `73c9971`，提供相机帧接口、胶带识别和驾驶决策。`sep742_demo.py` 负责仿真与录像，`rc_render.py` 绘制车辆和跟拍视角。
 
 ## 仿真范围
 

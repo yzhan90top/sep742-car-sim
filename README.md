@@ -19,22 +19,22 @@ Blue and orange markers show detected left and right boundaries. Green dots show
 
 ## Run locally
 
-Tested with Python 3.12 on Apple Silicon macOS. Place this `car_sim/` folder inside your SEP742 checkout, beside the `autonomy/` directory. Then run from the SEP742 repository root:
+Tested with Python 3.12 on Apple Silicon macOS. The lane detection and planning code is included. After cloning this repository, run from its root:
 
 ```bash
 python -m venv .venv
 source .venv/bin/activate
-python -m pip install -r car_sim/requirements.txt
-python car_sim/sep742_demo.py
+python -m pip install -r requirements.txt
+python sep742_demo.py
 ```
 
-The default output is `car_sim/outputs/sep742-demo.mp4`. To compare the midpoint strategy:
+The default output is `outputs/sep742-demo.mp4`. To compare the midpoint strategy:
 
 ```bash
-python car_sim/sep742_demo.py --midpoint --output car_sim/outputs/midpoint.mp4
+python sep742_demo.py --midpoint --output outputs/midpoint.mp4
 ```
 
-For a separate checkout location, pass `--project /path/to/SEP742-FinalProject-SelfDrivingCar`. The simulator imports `autonomy/camera.py`, `autonomy/perception.py` and `autonomy/planning.py` from that checkout. `sep742_demo.py` runs the simulation and records video. `rc_render.py` draws the vehicle and chase view.
+The bundled `autonomy/` modules come from [the original SEP742 team project](https://github.com/NishB17/SEP742-FinalProject-SelfDrivingCar) at commit `73c9971`. They provide the camera frame interface, tape detection and driving decisions. `sep742_demo.py` runs the simulation and records video. `rc_render.py` draws the vehicle and chase view.
 
 ## Simulation scope
 
